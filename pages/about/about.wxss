@@ -1,0 +1,22 @@
+page {
+	background: rgb(250,250,250);
+	height: 100%;
+}
+.allPage {
+	height: 100%;
+	width: 100%;
+}
+.update {
+	background: #fff;
+	padding: 50rpx 46rpx;
+}
+.title {
+	font-size: 21px;
+	margin-bottom: 60rpx;
+}
+.updateListItem {
+	font-size: 17px;
+	margin: 38rpx 0;
+	padding-left: 16rpx;
+	border-left: 8rpx solid #666;
+}

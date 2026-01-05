@@ -1,0 +1,24 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='listItem'>
+		<view class="itemTitle">
+			提前7天短信提醒
+			<view wx:if="{{!remindInfo.message}}" data-way="message" catchtap='swichOn' class='swichBtnBox'><text class='switchoff swich'></text></view>
+			<view wx:if="{{remindInfo.message}}" data-way="message" catchtap='swichOff' class='swichBtnBox'><text class='switchon swich'></text></view>
+		</view>
+		<form wx:if="{{remindInfo.message}}" bindsubmit='submit' data-way='message'>
+			<input type='number' name="text" maxlength="11" pattern="0-9" placeholder='接收提醒的手机号' value='{{remindInfo.phoneNum}}' bindinput='input' data-way='message'></input>
+			<button form-type="submit">确定</button>
+		</form>
+	</view>
+	<view class='listItem'>
+		<view class="itemTitle">
+			提前7天邮件提醒
+			<view wx:if="{{!remindInfo.email}}" data-way="email" catchtap='swichOn' class='swichBtnBox'><text class='switchoff swich'></text></view>
+			<view wx:if="{{remindInfo.email}}" data-way="email" catchtap='swichOff' class='swichBtnBox'><text class='switchon swich'></text></view>
+		</view>
+		<form wx:if="{{remindInfo.email}}" bindsubmit='submit' data-way='email'>
+			<input placeholder='接收提醒的邮箱' name="text" value='{{remindInfo.emailAddress}}' bindinput='input' data-way='email'></input>
+			<button form-type="submit">确定</button>
+		</form>
+	</view>
+</view>

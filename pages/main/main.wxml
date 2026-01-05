@@ -1,0 +1,211 @@
+<view class='viewport' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+        <view class="allTabBar">
+                <view class='tabBar' style='{{tabBarPos}}'>
+                        <view class='btn' catchtap='clickTabBar' data-index="0">
+                                <image src='/imgs/tabBar-left1.png' wx:if="{{page==0}}" style='opacity:1;animation: tabBarPicAppear 0.3s;'></image>
+                                <image src='/imgs/tabBar-left2.png' wx:if="{{page!=0}}" style='opacity:0.1'></image>
+                                <text wx:if="{{page==0}}" style='color:rgb(255,97,97);animation: tabBarPicAppear 0.3s;'>首页</text>
+				<text wx:if="{{page!=0}}" style="color:rgb(200,200,200)">首页</text>
+                        </view>
+                        <view class='btn' catchtap='clickTabBar' data-index="1">
+                                <image src='/imgs/tabBar-center1.png' wx:if="{{page==1}}" style='opacity:1;animation: tabBarPicAppear 0.3s;'></image>
+                                <image src='/imgs/tabBar-center2.png' wx:if="{{page!=1}}" style='opacity:0.1'></image>
+                                <text wx:if="{{page==1}}" style='color:rgb(255,97,97);animation: tabBarPicAppear 0.3s;'>推荐</text>
+				<text wx:if="{{page!=1}}" style="color:rgb(200,200,200)">推荐</text>
+                        </view>
+                        <view class='btn' catchtap='clickTabBar' data-index="2">
+                                <image src='/imgs/tabBar-right1.png' wx:if="{{page==2}}" style='opacity:1;animation: tabBarPicAppear 0.3s;'></image>
+                                <image src='/imgs/tabBar-right2.png' wx:if="{{page!=2}}" style='opacity:0.1'></image>
+                                <text wx:if="{{page==2}}" style='color:rgb(255,97,97);animation: tabBarPicAppear 0.3s;'>个人中心</text>
+				<text wx:if="{{page!=2}}" style="color:rgb(200,200,200)">个人中心</text>
+                        </view>
+                </view>
+                <view class='smallTabBar' style="{{smallTabBarStyle}}">
+                        <text catchtap='clickTabBar' data-index="0"></text>
+                        <text catchtap='clickTabBar' data-index="1"></text>
+                        <text catchtap='clickTabBar' data-index="2"></text>
+                        <view class='smallBackColor' style='{{smallBackColorPos}}'></view>
+                </view>
+        </view>
+	<text class='NAME' style='top:{{statusBarHeight}}px;{{elementStyle.topBarTextStyle[page]}}'>生日荔</text>
+	<swiper
+		class='spread'
+		current="{{page}}"
+		duration="400"
+		easing-function="easeOutCubic"
+		catchchange="pageSwiperChange"
+	>
+		<swiper-item>
+			<view class='block page1'>
+				<view class='topBar' style='background:#FF6161;height:calc(92rpx + {{statusBarHeight}}px);'></view>
+				<view class='firstPageBackgroundBox'>
+					<image wx:if="{{floatElementShow1}}" style='left:0%;' src='/imgs/firstPageFloatPic/element1.png'></image>
+					<image wx:if="{{floatElementShow2}}" style='left:9%;' src='/imgs/firstPageFloatPic/element2.png'></image>
+					<image wx:if="{{floatElementShow3}}" style='left:18%;' src='/imgs/firstPageFloatPic/element3.png'></image>
+					<image wx:if="{{floatElementShow4}}" style='left:27%;' src='/imgs/firstPageFloatPic/element4.png'></image>
+					<image wx:if="{{floatElementShow5}}" style='left:36%;' src='/imgs/firstPageFloatPic/element5.png'></image>
+					<image wx:if="{{floatElementShow6}}" style='left:45%;' src='/imgs/firstPageFloatPic/element6.png'></image>
+					<image wx:if="{{floatElementShow7}}" style='left:54%;' src='/imgs/firstPageFloatPic/element7.png'></image>
+					<image wx:if="{{floatElementShow8}}" style='left:63%;' src='/imgs/firstPageFloatPic/element8.png'></image>
+					<image wx:if="{{floatElementShow9}}" style='left:72%;' src='/imgs/firstPageFloatPic/element9.png'></image>
+					<image wx:if="{{floatElementShow10}}" style='left:81%;' src='/imgs/firstPageFloatPic/element10.png'></image>
+				</view>
+				<view class='content' style='top:calc({{statusBarHeight}}px + 92rpx);'>
+					<view class='nearest' style="{{nearestStyle}}">
+						<view style="display:inline-block" catchtap='toBirthDetail'>
+							<text wx:if="{{nearestName!='最近没有朋友过生日'}}" class='nearest-name'><text>{{nearestName}} </text>生日倒计时</text>
+							<view class='nearest-days' wx:if="{{nearestName!='最近没有朋友过生日'}}">{{nearestDays}}<text class='tian'>天</text></view>
+						</view>
+
+						<text wx:if="{{nearestName=='最近没有朋友过生日'}}" class='nearest-name hasNoBirth'>{{nearestName}}</text>
+						<view class='none-nearest-days' wx:if="{{nearestDays=='快去添加吧~'}}">
+							<text class='tian'>{{nearestDays}}</text>
+						</view>
+
+						<view catchtap='toPage' data-towhichpage="chooseGift" data-forwho="0" class="toChooseGift">礼</view>
+						<view catchtap='toPage' data-towhichpage="addBirth" class="toChooseGift cross"><text></text><text></text></view>
+					</view>
+					<view wx:if="{{birthList.length>0}}" class='birthListBtn' catchtap='showBirthListBtn' style="left:{{0-(ifBirthListBtnShow*174)}}rpx">
+						<text catchtap='toPage' data-towhichpage="birthList">全部生日</text>
+						<view></view>
+					</view>
+					<view class='slidingBlock' style="{{slidingBlockPos}}">
+						<image catchtap='slidingBlockToTop' style='opacity:{{ifSlideBlockBottom}}' class='slideArrow' src='/imgs/slideArrow.png'></image>
+						<view class='changeactionbar'>
+							<image src='/imgs/changeBlock.png' catchtap='changeBlock' data-index="0"></image>
+							<picker wx:if="{{cellBlockAppear}}" class="nowMonth" mode="date" bindchange="monthChange" value="{{todayMonthString}}" start="1970-1-1" end="2030-12-31" fields="month">{{centerYear}} 年 {{centerMonth}} 月</picker>
+							<picker wx:if="{{!cellBlockAppear}}" class="nowMonth" mode="date" bindchange="monthChange" value="{{todayMonthString}}" start="1970-1-1" end="2030-12-31" fields="month">{{centerYear}} 年 {{centerMonth}} 月</picker>
+							<image src='/imgs/changeBlock.png' catchtap='changeBlock' data-index="1"></image>
+						</view>
+						<view class='week'>
+							<view>日</view>
+							<view>一</view>
+							<view>二</view>
+							<view>三</view>
+							<view>四</view>
+							<view>五</view>
+							<view>六</view>
+						</view>
+						<view class='tableBoxes'>
+							<view class='tableBoxHover' catchtap='cellTableTap' wx:if="{{ifSlideBlockBottom==1}}"></view>
+							<view class='tableBox' id='tableBox' catchtouchmove='none'>
+								<view class='nowBlock' style="{{nowBlockLeft}}" bindtouchstart='cellTableTouchStart' catchtouchend='cellTableTouchEnd'>
+									<view wx:if="{{cellBlockAppear}}" class='cell' wx:for="{{nowBlock}}" wx:for-item="itName" data-index="{{idx}}" wx:for-index="idx" wx:key="{{index}}" catchtap='cellTap' catchlongpress="cellLongPress">
+										<view class='innerBox' style='{{itName.style}}'>
+											<view class='GC'>{{itName.date}}</view>
+											<view class='LC'>{{itName.lc}}</view>
+											<view class='point' style='background:{{itName.point}}'></view>
+										</view>
+									</view>
+									<view wx:if="{{!cellBlockAppear}}" class='cell' wx:for="{{nowBlock}}" wx:for-item="itName" data-index="{{idx}}" wx:for-index="idx" wx:key="{{index}}" catchtap='cellTap' catchlongpress="cellLongPress">
+										<view class='innerBox' style='{{itName.style}}'>
+											<view class='GC'>{{itName.date}}</view>
+											<view class='LC'>{{itName.lc}}</view>
+											<view class='point' style='background:{{itName.point}}'></view>
+										</view>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class='checked'>
+							<text wx:if="{{checkedInfoAppear}}">{{selectedCellInformation}}</text>
+							<text wx:if="{{!checkedInfoAppear}}">{{selectedCellInformation}}</text>
+							<view class='backToToday' catchtap='loadToday'>
+								<text>今</text>
+							</view>
+						</view>
+						<view class='whose'>
+							<view class='addBtn' catchtap='toPage' catchlongpress="shakeAndToPage" data-towhichpage="addBirth">
+								<text></text>
+								<text></text>
+							</view>
+							<view wx:if="{{todayPerson=='这一天没有人过生日'}}">
+								<view class='hisName'>这一天没有人过生日</view>
+								<view class='birthdayRemark'>快去添加吧</view>
+							</view>
+							<view wx:if="{{todayPerson!='这一天没有人过生日'}}" catchtap='toBirthDetail'>
+								<view class='hisName'>{{todayPerson}}<text> 的生日</text></view>
+								<view wx:if="{{todayPersonInformation!=null}}" class='birthdayRemark'>{{todayPersonInformation}}</view>
+								<view wx:if="{{todayPersonInformation==null||todayPersonInformation==''}}" class='birthdayRemark'>没有添加备注</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</swiper-item>
+		<swiper-item><scroll-view class='block page2' scroll-y="true">
+				<view class='topBar' style='background:#fff;position:fixed;height:calc(92rpx + {{statusBarHeight}}px);z-index:2;'></view>
+				<view class='content' style='top:calc({{statusBarHeight}}px + 92rpx);'>
+					<swiper class="swiper1" indicator-dots="true" catchtouchend='none' indicator-color="#aaa" indicator-active-color="#444" autoplay="true" current="0" interval="6000" duration="700" circular="true">
+						<swiper-item wx:for="{{slideImgUrl}}" wx:key="idx">
+						<!-- <swiper-item wx:for="{{slideImgUrl}}" wx:key="idx"  catchtap='toPage' data-towhichpage="giftDetail"> -->
+							<image src="{{item}}"></image>
+						</swiper-item>
+					</swiper>
+					<view class='choosePresentBox'>
+						<view class='leftBlock choosePresent' catchtap='toPage' data-towhichpage="chooseGift" data-forwho="0">
+							<image src='/imgs/forFriends.png'></image>
+							<text>给朋友挑选</text>
+						</view>
+						<view class='rightBlock choosePresent' catchtap='toPage' data-towhichpage="chooseGift" data-forwho="1">
+							<image src='/imgs/forMyself.png'></image>
+							<text>给自己挑选</text>
+						</view>
+					</view>
+					<view class='bottomMore'>
+						<text class='topTitle'>随便逛逛</text>
+						<view catchtap='toPage' data-towhichpage="giftDetail" class='moreBlock' wx:for="{{moreItem}}" wx:key="{{index}}"  data-towhichpage="giftDetail" data-whichcategory="{{(index/2)-((index%2)/2)}}" data-whichgift="{{index%2}}">
+							<view class="giftPic">
+								<image src='{{item.mainPic}}'></image>
+							</view>
+							<view class='blockRight'>
+								<text class='title'>{{item.name}}</text>
+								<text class='price'>￥{{item.price}}</text>
+								<text class='promulgator'>{{item.shopName}}</text>
+								<text class='rightNum'>
+									<text class='recommend'>推荐 {{item.heat}} </text>
+									<text class='view'> 浏览 {{item.viewNum}}</text>
+								</text>
+							</view>
+						</view>
+					</view>
+				</view>
+			</scroll-view>
+		</swiper-item>
+		<swiper-item>
+			<scroll-view scroll-y="true" class='block page3'>
+				<view class='topBar' style='height:calc(92rpx + {{statusBarHeight}}px);'></view>
+				<view class='content' style='background: rgb(250, 250, 250);top:calc({{statusBarHeight}}px + 92rpx);'>
+					<view class='basicInfo'>
+						<button class='centerUser' catchgetuserinfo='login' open-type="getUserInfo">
+							<image src='{{userInfo.headPic}}'></image>
+							<text class='userName'>{{userInfo.nickName}}<text wx:if="{{userInfo.nickName=='未登录'}}" style='color:rgb(160,200,100);'>【点击登录】</text></text>
+						</button>
+						<view class='leftChangeRecord onBottom' catchtap='toPage' data-towhichpage="birthList">
+							<text>{{birthList.length}}</text>
+							<text>生日</text>
+						</view>
+						<view class='rightCollect onBottom' catchtap='toPage' data-towhichpage="collect">
+							<text>{{collectList.length}}</text>
+							<text>收藏</text>
+						</view>
+					</view>
+					<view class='btnList'>
+						<view catchtap='toPage' data-towhichpage="basicInfo">基本信息
+							<image src='/imgs/changeBlock.png'></image>
+						</view>
+						<view catchtap='toPage' data-towhichpage="introduceUs">安利生日荔
+							<image src='/imgs/changeBlock.png'></image>
+						</view>
+						<view catchtap='toPage' data-towhichpage="contribute">投稿/合作
+							<image src='/imgs/changeBlock.png'></image>
+						</view>
+						<view catchtap='toPage' data-towhichpage="set">设置
+							<image src='/imgs/changeBlock.png'></image>
+						</view>
+					</view>
+				</view>
+			</scroll-view>
+		</swiper-item>
+        </swiper>
+</view>

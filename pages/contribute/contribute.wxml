@@ -1,0 +1,18 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='block block1'>
+		<text class='title'>途径一：邮箱</text>
+		<view class='address'>
+			<text class='leftText' selectable="true">839379037@qq.com</text>
+			<text class='copyBtn' catchtap='saveEmailAddress'><text>复制</text></text>
+		</view>
+	</view>
+	<view class='block block2'>
+		<text class='title'>途径二：微信</text>
+		<view class='address'>
+			<text class='leftText' selectable="true">13485336343</text>
+			<text class='copyBtn' catchtap='savePhoneNum'><text>复制</text></text>
+			<image catchlongpress='saveQrCode' class='qrCode' src='/imgs/serviceQrCode.jpg'></image>
+			<view class='savePicTip'>长按图片保存</view>
+		</view>
+	</view>
+</view>

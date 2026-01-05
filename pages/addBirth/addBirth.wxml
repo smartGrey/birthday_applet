@@ -1,0 +1,25 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+        <view class='hint'>
+		<image src='/imgs/mascot.png'></image>
+		<view>你需要填写这些信息~</view>
+	</view>
+	
+	<view class='birthList'>
+                姓名
+                <input type='text' placeholder='请输入姓名' value="{{addBirthInfo.name}}" maxlength='8' bindinput='addBirth' id='name'></input>
+        </view>
+        <picker class="birthList" mode="date" value='{{addBirthInfo.date}}' bindchange="addBirth" id="date" start="1950-1-1" end="2019-1-1" fields="day">
+                日期
+                <text>{{addBirthInfo.date}} #</text>
+		<view catchtap='none' class='switch1'><view style="{{switch1text[0]}}">公历</view><switch color="rgb(255,97,97)" bindchange="switch1Change"></switch><view style="{{switch1text[1]}}">农历</view></view>
+        </picker>
+        <picker class="birthList" bindchange="addBirth" value="0" id="relation" range="{{relationArray}}">
+                标签
+                <text>{{addBirthInfo.relation}} #</text>
+        </picker>
+        <view class='birthList'>
+                备注
+                <input type='text' style='font-size:17px;' placeholder='请输入备注' value="{{addBirthInfo.remark}}" maxlength='13' bindinput='addBirth' id="remark"></input>
+        </view>
+        <view class='btn' catchtap='submit'>添 加</view>
+</view>

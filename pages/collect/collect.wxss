@@ -1,0 +1,140 @@
+page {
+	background: rgb(250,250,250);
+	height: 100%;
+}
+.allPage {
+	height: 100%;
+	width: 100%;
+}
+@import "../templates/user/user.wxss";
+
+.collectNum {
+        background: #fff;
+        margin: 22rpx 0;
+        font-size: 17px;
+        padding: 20rpx 40rpx;
+	color: #444;
+}
+.list {
+        background: #fff;
+	margin-bottom: 130rpx;
+}
+.block {
+	padding: 30rpx 30rpx;
+	overflow: hidden;
+	height: 200rpx;
+	position: relative;
+}
+.stickTag {
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #fff;
+	font-size: 14px;
+	background: #FF6161;
+	box-sizing: border-box;
+	width: 90rpx;
+	height: 68rpx;
+	line-height: 68rpx;
+}
+.stickTag:before {
+	position: absolute;
+	content: "";
+	width: 0;
+	height: 0;
+	left: -68rpx;
+	bottom: 0;
+	border: 34rpx solid transparent;
+	border-bottom: 34rpx solid #FF6161;
+	border-right: 34rpx solid #FF6161;
+}
+.stickTag:after {
+	position: absolute;
+	content: "";
+	width: 0;
+	height: 0;
+	left: -68rpx;
+	top: 0;
+	border: 34rpx solid transparent;
+	border-top: 34rpx solid #FF6161;
+	border-right: 34rpx solid #FF6161;
+}
+.blockRight {
+	display: inline-block;
+	width: calc(100% - 240rpx);
+	color: #444;
+	margin: 0 20rpx;
+	position: relative;
+	height: 100%;
+}
+.block image {
+}
+.giftPic {
+	float: left;
+	width: 200rpx;
+	height: 200rpx;
+	border-radius: 14rpx;
+	border-top-right-radius: 0;
+	background: grey;
+	overflow: hidden;
+}
+.giftPic image {
+	width: 100%;
+}
+.block .title {
+	font-size: 15px;
+	line-height: 40rpx;
+	display: inline-block;
+	letter-spacing: 2rpx;
+	text-align: justify;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+	width: 98%;
+}
+.block .price {
+	display: block;
+	color: rgb(255,97,97);
+	font-size: 18px;
+	margin-top: 50rpx;
+}
+.block .promulgator {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	font-size: 12px;
+	color: #666;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+	width: 100px;
+}
+.block .rightNum {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	font-size: 12px;
+	letter-spacing: 0;
+	color: #aaa;
+}
+
+.longPressList {
+	position: absolute;
+	background: #fff;
+	text-align: center;
+	box-shadow: 0 0 8rpx 4rpx #ddd;
+	transform-origin: left top;
+	transform: scale(0,0);
+	transition: transform 0.15s;
+}
+.longPressList view {
+	width: 250rpx;
+	height: 110rpx;
+	line-height: 110rpx;
+	color: #444;
+	font-size: 38rpx;
+}
+.onPress {
+	background: #ededed;
+}

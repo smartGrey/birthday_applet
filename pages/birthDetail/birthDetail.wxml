@@ -1,0 +1,48 @@
+<scroll-view scroll-y="true" class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='hint'>
+		<image src='/imgs/mascot.png'></image>
+		<view>{{birthDetail.name}}还有{{birthDetail.nearDay}}天过生日</view>
+	</view>
+	<view class='content'>
+		<view class='cell box1'>
+			<view class='title'>姓名</view>
+			<view class='text'>{{birthDetail.name}}</view>
+		</view>
+		<view class='cell box2 simpleCell'>
+			<view class='text'><text class='relationPoint' style='background:{{birthDetail.relationPointColor}};'></text>{{birthDetail.relation}}</view>
+		</view>
+		<view class='cell box3'>
+			<view class='title'>阳历</view>
+			<view class='text'>{{birthDetail.year+" 年 "+birthDetail.month+" 月 "+birthDetail.date+" 日"}}</view>
+		</view>
+		<view class='cell box3'>
+			<view class='title'>阴历</view>
+			<view class='text'>{{birthDetail.yearCn+"年 "+birthDetail.monthCn+" "+birthDetail.dateCn}}</view>
+		</view>
+		<view class='cell box7 simpleCell'>
+			<view class='text'>{{birthDetail.age}} 周岁</view>
+		</view>
+		<view class='cell box4 simpleCell'>
+			<view class='text'><image src="{{animalPicSrc[birthDetail.animal]}}" class='animailsPic'></image>属{{birthDetail.animal}}</view>
+		</view>
+		<view class='cell box5 simpleCell'>
+			<view class='text'><image src="{{constellationPicSrc[birthDetail.constellation]}}"class='constellationPic'></image>{{birthDetail.constellation}}</view>
+		</view>
+		<view class='cell box3'>
+			<view class='title'>备注：</view>
+			<view class='text remarkText' wx:if="{{birthDetail.remark!=null&&birthDetail.remark!=''}}">{{birthDetail.remark}}</view>
+			<view class='text remarkText' wx:if="{{birthDetail.remark==null||birthDetail.remark==''}}">没有添加备注哦~</view>
+		</view>
+		<view class='cell box3 ifAccordingToLunar'>
+			<view class='title ifAccordingToLunarText'>按农历生日提醒</view>
+			<switch checked="{{birthDetail.ifAccordingToLunar}}" color="rgb(255,97,97)" class='ifAccordingToLunarSwitch' bindchange="switch1Change"/>
+		</view>
+		<view class='cell box6 simpleCell'>
+			<view class='text' catchtap='toPage' data-towhichpage="chooseGift" data-forwho="0">选 礼 物</view>
+		</view>
+	</view>
+	<view class='bottomBtn'>
+		<view class='btn delete' catchtap='deleteBirth'>删除</view>
+		<view class='btn change' catchtap='changeBirth'>修改</view>
+	</view>
+</scroll-view>

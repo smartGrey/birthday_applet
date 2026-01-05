@@ -1,0 +1,26 @@
+<scroll-view scroll-y class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='categoryList'>
+		<view wx:for="{{giftList}}" wx:key="{{index}}" class='category' catchtap='toPage' data-towhichpage="category" data-whichcategory="{{index}}" data-whichgift="0">
+			<view class='categoryPic' style="background:{{categoryLogo[giftList[index].category].backColor}};">
+				<image src='{{categoryLogo[giftList[index].category].src}}'></image>
+			</view>
+			<view class='categoryName' style='color:{{categoryLogo[giftList[index].category].textColor}};'>{{giftList[index].category}}</view>
+		</view>
+	</view>
+	<view class='ListBox'>
+		<view class='block' wx:for="{{partOfResult}}" wx:key="{{index}}" catchtap='toPage' data-towhichpage="giftDetail" data-whichcategory="{{(index/2)-((index%2)/2)}}" data-whichgift="{{index%2}}">
+			<view class='giftPic'>
+				<image src='{{partOfResult[index].mainPic}}' mode='widthFix'></image>
+			</view>
+			<view class='blockRight'>
+				<view class='giftName'>{{partOfResult[index].name}}</view>
+				<view class='price'>￥{{partOfResult[index].price}}</view>
+				<view class='shopName'>{{partOfResult[index].shopName}}</view>
+				<view class='rightNum'>
+					<text class='heat'>推荐 {{partOfResult[index].heat}}</text>
+					<text class='viewNum'>浏览 {{partOfResult[index].viewNum}}</text>
+				</view>
+			</view>
+		</view>
+	</view>
+</scroll-view>

@@ -1,0 +1,35 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+        <include src="../templates/user/user" />
+	<view class='btnList'>
+                <view class='listItem'>
+                        性别
+                        <text class='info' wx:if="{{userInfo.gender==0}}">暂无</text>
+                        <text class='info' wx:if="{{userInfo.gender==1}}">男</text>
+                        <text class='info' wx:if="{{userInfo.gender==2}}">女</text>
+                </view>
+                <view class='listItem'>
+                        生日
+                        <picker mode="date" bindchange="birthChange" value="{{brith}}" start="1960-1-1" end="todayDate" fields="day">
+                                <text class='info'><text wx:if="{{birth==''}}">点击选择</text>{{birth}}</text>
+				<image src='/imgs/changeBlock.png'></image>
+                        </picker>
+                </view>
+                <view class='listItem'>
+                        年龄
+                        <text class='info' wx:if="{{age!=''}}">{{age}}</text>
+                        <text class='info' wx:if="{{age==''}}">选择生日后显示</text>
+                </view>
+                <view class='listItem'>
+                        职业
+                        <picker bindchange="jobChange" value="0" range="{{jobArray}}">
+                                <text class='info'><text wx:if="{{job==''}}">点击选择</text>{{job}}</text>
+				<image src='/imgs/changeBlock.png'></image>
+                        </picker>
+                </view>
+                <view class='listItem'>
+                        地区
+			<text class='info'><text wx:if="{{userInfo.province!=''}}">{{userInfo.province}}</text><text wx:if="{{userInfo.city!=''}}">-{{userInfo.city}}</text></text>
+			<text class='info' wx:if="{{userInfo.city==''&&userInfo.province==''}}">暂无</text>
+                </view>
+        </view>
+</view>

@@ -1,0 +1,39 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<include src="../templates/user/user"/>
+	<view class='collectNum'>共有{{collectList.length}}个收藏 ：</view>
+	<view class='list'>
+		<view wx:if="{{item.ifStick}}" data-index="{{index}}" catchtap='tapCollection' class='block' wx:for="{{collectList}}" wx:key="index" style="{{item.style}}" catchlongpress="longPress">
+			<view class='stickTag'>置顶</view>
+			<view class='giftPic'>
+				<image src='{{item.picUrl}}' mode='widthFix'></image>
+			</view>
+			<view class='blockRight'>
+				<text class='title'>{{item.title}}</text>
+				<text class='price'>￥{{item.price}}</text>
+				<text class='promulgator'>{{item.promulgator}}</text>
+				<text class='rightNum'>
+					<text class='recommend'>推荐 {{item.recommend}} </text>
+				<text class='view'> 浏览 {{item.view}}</text>
+				</text>
+			</view>
+		</view>
+		<view wx:if="{{!item.ifStick}}" data-index="{{index}}" catchtap='tapCollection' class='block' wx:for="{{collectList}}" wx:key="index" style="{{item.style}}" catchlongpress="longPress">
+			<view class='giftPic'>
+				<image src='{{item.picUrl}}' mode='widthFix'></image>
+			</view>
+			<view class='blockRight'>
+				<text class='title'>{{item.title}}</text>
+				<text class='price'>￥{{item.price}}</text>
+				<text class='promulgator'>{{item.promulgator}}</text>
+				<text class='rightNum'>
+					<text class='recommend'>推荐 {{item.recommend}} </text>
+				<text class='view'> 浏览 {{item.view}}</text>
+				</text>
+			</view>
+		</view>
+	</view>
+	<view class='longPressList' style='{{longPressListStyle}}'>
+		<view catchtap='stickCollect'><text wx:if="{{collectList[selectedBlockIndex].ifStick}}">取消</text>置顶</view>
+		<view catchtap='deleteCollect'>删除</view>
+	</view>
+</view>

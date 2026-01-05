@@ -1,0 +1,24 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+        <include src="../templates/user/user" />
+        <view class="setList">
+                <view class='listItem' catchtap='toPage' data-towhichpage="setRemindWay">提醒方式
+                        <text class='remindWay'>
+				<text wx:if="{{remindInfo.message}}">短信</text>
+				<text wx:if="{{remindInfo.message&&remindInfo.email}}">，</text>
+				<text wx:if="{{remindInfo.email}}">邮件</text>
+			</text>
+                        <image src='/imgs/changeBlock.png'></image>
+                </view>
+        </view>
+        <view class="setList">
+                <view class='listItem' catchtap='toPage' data-towhichpage="helpAndFeedBack">帮助与反馈
+                        <image src='/imgs/changeBlock.png'></image>
+                </view>
+                <view class='listItem' catchtap='toPage' data-towhichpage="about">关于
+                        <image src='/imgs/changeBlock.png'></image>
+                </view>
+                <view class='listItem' catchtap='logout'>退出账号
+                        <image src='/imgs/changeBlock.png'></image>
+                </view>
+        </view>
+</view>

@@ -1,0 +1,6 @@
+<scroll-view scroll-y="true" class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='update' wx:for="{{updateInfo}}" wx:key="index">
+		<view class='title'>版本特性【v{{updateInfo[index].versionNum}}】 - {{updateInfo[index].time}}</view>
+		<view class='updateListItem' wx:key="idx" wx:for="{{updateInfo[index].list}}">{{item}}</view>
+	</view>
+</scroll-view>

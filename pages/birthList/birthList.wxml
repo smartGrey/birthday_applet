@@ -1,0 +1,24 @@
+<view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<include src="../templates/user/user"/>
+	<view class='birthNum' wx:if="{{birthList.length!=0}}">共有{{birthList.length}}个生日 ：</view>
+	<view class='birthNum' wx:if="{{birthList.length==0}}">还没有生日，快去添加吧~</view>
+	<view class='birthList'>
+		<view wx:if="{{itName.ifStick}}" class='birthBlock' catchtap='tapBirth' catchlongpress="longPress" data-index="{{itName.index}}" wx:for="{{birthList}}" wx:for-item="itName" wx:key="{{idx}}" style="{{itName.style}}">
+			<view class='stickTag'>置顶</view>
+			<text class='date'>{{itName.month}} 月 {{itName.date}} 日<text class='todayMark' wx:if="{{todayMonth==itName.month&&todayDate==itName.date}}">今天</text></text>
+			<text class='name'>{{itName.name}}</text>
+			<text class='remark' wx:if="{{itName.remark!=null}}">{{itName.remark}}</text>
+			<text class='remark' wx:if="{{itName.remark==null||itName.remark==''}}">没有添加备注</text>
+		</view>
+		<view wx:if="{{!itName.ifStick}}" class='birthBlock' catchtap='tapBirth' catchlongpress="longPress" data-index="{{itName.index}}" wx:for="{{birthList}}" wx:for-item="itName" wx:key="{{idx}}" style="{{itName.style}}">
+			<text class='date'>{{itName.month}} 月 {{itName.date}} 日<text class='todayMark' wx:if="{{todayMonth==itName.month&&todayDate==itName.date}}">今天</text></text>
+			<text class='name'>{{itName.name}}</text>
+			<text class='remark' wx:if="{{itName.remark!=null}}">{{itName.remark}}</text>
+			<text class='remark' wx:if="{{itName.remark==null||itName.remark==''}}">没有添加备注</text>
+		</view>
+	</view>
+	<view class='longPressList' style='{{longPressListStyle}}'>
+		<view catchtap='stickBirth'><text wx:if="{{birthList[selectedBlockIndex].ifStick}}">取消</text>置顶</view>
+		<view catchtap='deleteBirth'>删除</view>
+	</view>
+</view>

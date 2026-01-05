@@ -1,0 +1,48 @@
+<scroll-view scroll-y="true" class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='role'>
+		<image src='/imgs/mascot.png' class='headPic systemPic'></image>
+		<view class='chatContent systemContent'>
+			<view class='item systemItem' wx:for="{{nowQuestionContent.systemWords}}" wx:key="idx">
+				{{item}}
+			</view>
+		</view>
+	</view>
+	<view class='role' wx:if="{{questionList[nowQuestion].model==0}}">
+		<image src='/imgs/mascot.png' class='headPic userPic'></image>
+		<view class='chatContent userContent'>
+			<view wx:for="{{questionList[nowQuestion].anwser}}" wx:key="{{index}}" data-index="{{index}}" class='itemBox' catchtap='optionTap'>
+				<view class='item userItem' wx:if="{{!item.ifSelected}}">
+					{{item.content}}
+				</view>
+				<view class='item userItem' wx:if="{{item.ifSelected}}" style='background:{{colors[3]}};color:#fff;'>
+					{{item.content}}
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class='role' wx:if="{{questionList[nowQuestion].model==1}}">
+		<image src='/imgs/mascot.png' class='headPic userPic'></image>
+		<view class='chatContent userContent' style='margin-bottom:24rpx;'>
+			<view class='item userItem'>
+				从下面选出合适的标签吧~
+			</view>
+		</view>
+		<view class='options'>
+			<view style='display:inline-block;' wx:for="{{questionList[nowQuestion].anwser}}" wx:key="{{index}}" data-index="{{index}}" catchtap='optionTap'>
+				<view class='option' wx:if="{{!item.ifSelected}}">{{item.content}}</view>
+				<view class='option' wx:if="{{item.ifSelected}}" style='background:{{colors[3]}};color:#fff;'>{{item.content}}</view>
+			</view>
+		</view>
+	</view>
+	<view class='masking' wx:if="{{maskSwitch}}"></view>
+</scroll-view>
+<view class='bottomBox' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='pointBar'>
+		<view style='display:inline-block;' wx:for="{{questionList}}" wx:key="{{index}}">
+			<view class='point {{pointsStyleClass[index]}}'></view>
+		</view>
+	</view>
+	<view wx:if="{{nowQuestion>=0}}" class='lastBtn btn' catchtap='lastQuestion'>上一问</view>
+	<view wx:if="{{nowQuestion<questionList.length-1}}" class='nextBtn btn' catchtap='nextBtn'>下一问</view>
+	<view wx:if="{{nowQuestion==questionList.length-1}}" class='nextBtn btn' catchtap='nextBtn'>推荐礼物</view>
+</view>

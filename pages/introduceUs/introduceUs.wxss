@@ -1,0 +1,27 @@
+page {
+	background: rgb(255,253,254);
+	height: 100%;
+}
+.allPage {
+	height: 100%;
+	width: 100%;
+	position: relative;
+}
+.backBtn {
+	position: fixed;
+	transform: rotateY(180deg);
+	width: 40rpx;
+	height: 40rpx;
+	display: inline-block;
+	padding-right: 30rpx;
+	z-index: 1;
+	padding-bottom: 30rpx;
+	padding-left: 40rpx;
+}
+.onePic {
+	width: 100%;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	transition: height 0.8s;
+}

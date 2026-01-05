@@ -1,0 +1,33 @@
+<scroll-view scroll-y="true" bindscroll="pageScroll" class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='topBar' style='height:calc({{statusBarHeight}}px + 92rpx);{{topBarShowStyle}}'>
+		<view class='topBarText'>详情</view>
+	</view>
+	<image catchtap='back' src='/imgs/changeBlock.png' style='padding-top:{{statusBarHeight+13}}px;' class='backBtn'></image>
+	<image class='mainPic' src="{{giftDetail.mainPic}}" mode="widthFix"></image>
+	<view class='giftInfo'>
+		<view class='priceBox'>
+			<view class='price'><text>价格大约 ￥</text>{{giftDetail.price}}</view>
+			推荐度 {{giftDetail.heat}}
+		</view>
+		<view class='otherInfo'>
+			<view class='giftName'>{{giftDetail.name}}</view>
+			<view class='shopName'>店铺 {{giftDetail.shopName}}</view>
+			<view class='viewNum'>浏览 {{giftDetail.viewNum}}</view>
+			<view class='heat'>推荐 {{giftDetail.heat}}</view>
+		</view>
+		<view class='detailTitle'>—— 荔物详情 ——</view>
+	</view>
+	<image wx:for="{{giftDetail.detailPic}}" wx:key="{{index}}" class='detailPic' src="{{item}}" mode="widthFix"></image>
+	<view class='giftLink' catchtap='copyLink' data-index="0">
+		<scroll-view scroll-x="true" class='linkText retract' >
+			<view>{{giftDetail.link[0]}}</view>
+		</scroll-view>
+		<view class='copyBtn'>复制到淘宝打开</view>
+	</view>
+	<view class='giftLink' catchtap='copyLink' data-index="1">
+		<scroll-view scroll-x="true" class='linkText' >
+			<view>{{giftDetail.link[1]}}</view>
+		</scroll-view>
+		<view class='copyBtn'>复制到浏览器打开</view>
+	</view>
+</scroll-view>

@@ -1,0 +1,4 @@
+<scroll-view scroll-y class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<image catchtap='back' src='/imgs/changeBlock.png' style='padding-top:{{statusBarHeight+13}}px;' class='backBtn'></image>
+	<image mode='widthFix' catchlongpress="savePic" class='onePic' src='/imgs/introduceUs.jpg'></image>
+</scroll-view>

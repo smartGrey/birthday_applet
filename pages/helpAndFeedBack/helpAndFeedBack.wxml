@@ -1,0 +1,31 @@
+<scroll-view class='allPage' bindtouchstart='slidingBlockTouchStart' bindtouchend='slidingBlockTouchEnd'>
+	<view class='listItem'>
+		联系客服
+		<image src='/imgs/qrCode.png' class='showQrCodeBtn' catchtap='showQrCode'></image>
+		<image src='/imgs/server.png' class='serverBtnPic'></image>
+		<button open-type="contact" bindcontact="handleContact" class='serverBtn'></button>
+	</view>
+	<view class='listItem'>提供反馈</view>
+	<form class='listContent' bindsubmit='submitFeedBack'>
+		<textarea value="{{feedBackText}}" name="text" wx:if="{{qrCodeStyle!= 'display:inline-block'&&questionIndex==-1}}" class='textarea' placeholder='亲亲有什么建议呢~'></textarea> 
+		<button form-type="submit" class='button'wx:if="{{qrCodeStyle!='display:inline-block'&&questionIndex==-1}}">提交</button>
+	</form>
+	<view class='listItem'>常见问题</view>
+	<view class='listContent'>
+		<view class='question' wx:for="{{questionList}}" wx:key="{{index}}" data-index="{{index}}" catchtap='showQuestionPopUpBox'>{{item.question}}</view>
+	</view>
+	<view class='serviceQrCode' catchtap='showQrCode' catchlongpress="saveQrCode" style='{{qrCodeStyle}}'>
+		<image src='/imgs/serviceQrCode.jpg'></image>
+		<text>长按图片保存客服微信二维码到手机</text>
+	</view>
+	<view class='questionPopUp' wx:if="{{questionIndex!=-1}}" catchtap='closeQuestionPopUpBox'>
+		<view class='questionPopUpBox'>
+			<view class='questionTitle'>
+				{{questionList[questionIndex].question}}
+			</view>
+			<view class='anwserContent'>
+				{{questionList[questionIndex].anwser}}
+			</view>
+		</view>
+	</view>
+</scroll-view>
